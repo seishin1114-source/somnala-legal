@@ -1,0 +1,79 @@
+/* Somnala の法務・サポートページ。色はアプリの案A「ユーカリの枝」（docs/design/palette-A.md）と同じ値 */
+:root {
+  --bg: #FBF3E6;          /* bgSkyTop */
+  --surface: #FFFDF8;     /* surfaceCard */
+  --text: #4A4038;        /* textPrimary */
+  --muted: #6E6258;       /* textSecondary */
+  --border: #EADCC8;      /* strokeCard */
+  --accent: #4F6B47;      /* tabSelected（セージ） */
+  --accent-ink: #8A4F25;  /* textEmphasis（あんずの濃い茶） */
+  --accent-soft: #F2D9BF; /* bandDip */
+  --radius: 20px;
+  --maxw: 720px;
+  --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* 夜の配色（青白い光を使わない・文字は暖かいクリーム） */
+    --bg: #1E1A24; --surface: #322A2C; --text: #EBDFCD; --muted: #C2B3A2; --border: #463A39;
+    --accent: #A9C29C; --accent-ink: #F0B072; --accent-soft: #3D3550;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 22px 96px; }
+
+/* header */
+header.site { padding: 44px 0 26px; border-bottom: 1px solid var(--border); margin-bottom: 34px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.mark { width: 36px; height: 36px; flex: none; border-radius: 9px; background: var(--surface); border: 1px solid var(--border); display: grid; place-items: center; }
+.mark svg { width: 26px; height: 26px; }
+.mark .branch { fill: none; stroke: #A88A72; stroke-width: 1.8; stroke-linecap: round; }
+.mark .leaf { fill: #9DB394; }
+.mark .leaf2 { fill: #B7C7AC; }
+.app { color: var(--muted); font-size: 12.5px; margin: 2px 0 0; }
+.brand-name { font-weight: 700; font-size: 15px; letter-spacing: .02em; }
+h1 { font-size: clamp(28px, 6vw, 38px); font-weight: 800; letter-spacing: -.01em; margin: 24px 0 6px; text-wrap: balance; }
+.updated { color: var(--muted); font-size: 13.5px; margin: 0; }
+.lead { color: var(--muted); font-size: 16px; }
+
+/* text */
+h2 { font-size: 19px; font-weight: 700; margin: 38px 0 10px; padding-left: 13px; border-left: 3px solid var(--accent); }
+p, li { font-size: 16px; }
+p { margin: 12px 0; }
+.muted { color: var(--muted); }
+ul, ol { padding-left: 22px; margin: 12px 0; }
+li { margin: 7px 0; }
+a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 700; }
+
+.note { background: var(--accent-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin: 20px 0; font-size: 15px; }
+.back { display: inline-block; margin-top: 40px; color: var(--muted); font-size: 14px; text-decoration: none; }
+.back:hover { color: var(--text); }
+footer.site { margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+
+/* hub cards (index) */
+.card-links { display: grid; gap: 14px; margin: 24px 0; }
+.card-links a { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; text-decoration: none; color: var(--text); }
+.card-links a:hover { border-color: var(--accent); }
+.card-links .t { font-weight: 700; font-size: 17px; }
+.card-links .d { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+/* features (index) */
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 8px 0; }
+@media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
+.feat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.feat h3 { margin: 0 0 5px; font-size: 16px; }
+.feat p { margin: 0; color: var(--muted); font-size: 14px; }
+
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.5px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+.scroll { overflow-x: auto; }
+
+/* language switcher */
+.lang { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px; margin: -20px 0 18px; font-size: 13.5px; }
+.lang a { color: var(--muted); text-decoration: none; }
+.lang a:hover { color: var(--text); text-decoration: underline; }
+.lang a[aria-current="page"] { color: var(--text); font-weight: 700; }
